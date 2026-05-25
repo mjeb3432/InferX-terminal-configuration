@@ -16,10 +16,11 @@ A custom Windows Terminal / PowerShell REPL with AI API integration. Single `con
 - INFERX ASCII banner on launch
 - REPL prompt that automatically uses your Windows username (`InferX (alice)`)
 - Multi-provider, multi-model support via `opencode.jsonc`
-- `/models`, `/status`, `/1`-`/N` for live model switching
+- **28 slash commands** across 7 categories — session control, state, generation params, conversation memory, prompt templates, PowerShell+git integration, persistence
+- Multi-turn conversation memory (opt-in via `/context on`)
+- Session save / markdown export
 - `>` prefix to drop into a PowerShell command without leaving the REPL
 - Raw HTTP API calls (no encoding artifacts)
-- Context-window display (K/M)
 
 ## Requirements
 
@@ -65,27 +66,94 @@ After loading, INFERX enters a REPL:
 InferX (alice): explain mixture of experts in two sentences
 ```
 
-### Commands
+Type a slash command, or just type a prompt to send it to the current model.
 
-| Input | Action |
+---
+
+## Slash commands
+
+### Session control
+
+| Command | Action |
 |---|---|
-| `<text>` | Send to the current model |
-| `/help` | Show commands |
-| `/models` | List all configured models |
-| `/1`, `/2`, `/3`, … | Switch to model N |
-| `/status` | Show current model and URL |
-| `>dir` | Run a PowerShell command without leaving the REPL |
-| `exit` / `quit` / `q` | Exit |
+| `/help` | Show full command reference |
+| `/clear` | Clear the screen |
+| `/banner` | Re-show the INFERX banner |
+| `/exit` / `/quit` / `/q` | Exit INFERX (bare `exit`/`quit`/`q` also work) |
+
+### State inspection
+
+| Command | Action |
+|---|---|
+| `/status` | Full state dump: model, provider, URL, temp, tokens, system msg, context mode, prompts run |
+| `/url` | Print the current API URL |
+| `/provider` | Print the current provider id |
+| `/models` | List all configured models with context limits |
+| `/1`, `/2`, `/3`, … `/N` | Switch to model N from `/models` |
+
+### Generation parameters
+
+| Command | Action |
+|---|---|
+| `/temp <0..2>` | Set sampling temperature |
+| `/tokens <n>` | Set `max_tokens` for the response |
+| `/system <msg>` | Set a system message for this session |
+| `/system show` | Show the current system message |
+| `/system clear` | Remove the system message |
+
+### Conversation
+
+| Command | Action |
+|---|---|
+| `/context on` | Enable multi-turn memory (model sees prior turns) |
+| `/context off` | Disable multi-turn (each prompt is fresh) |
+| `/context show` | Show whether context is on and how many turns are stored |
+| `/forget` | Wipe the conversation history (system msg + params kept) |
+| `/history` | List every prompt you've sent this session |
+| `/redo` | Re-send the last prompt |
+| `/copy` | Copy the last AI response to the clipboard |
+
+### Prompt templates
+
+These wrap the AI call with a pre-written framing so you don't have to retype it.
+
+| Command | Action |
+|---|---|
+| `/explain <text>` | "Explain the following clearly and concisely…" |
+| `/summarize <text>` | "Summarize the following in a few sentences…" |
+| `/translate <lang> <text>` | Translate `<text>` to `<lang>`, no commentary |
+| `/code <task>` | Ask for code that does `<task>`, code-block first |
+| `/review <text>` | Code/text review — correctness, security, style, perf |
+| `/debug <text>` | "Most likely cause + suggested fix" |
+
+### PowerShell + git integration
+
+| Command | Action |
+|---|---|
+| `> <cmd>` | Run a PowerShell command without leaving the REPL (shorthand) |
+| `/run <cmd>` | Same as `>` — explicit form |
+| `/diff` | Run `git diff` and ask the model to summarize / flag risks |
+| `/why <ps-cmd>` | Ask the model what a PS command does, its flags, and gotchas |
+
+### Persistence
+
+| Command | Action |
+|---|---|
+| `/save <name>` | Save full session (params + conversation + history) to `~/.config/opencode/sessions/<name>.json` (override the directory with `$env:INFERX_SESSION_DIR`) |
+| `/export <file.md>` | Export the conversation to a markdown file |
+
+---
 
 ## Customization
 
-Three environment variables let you tune INFERX without editing the script:
+Four environment variables let you tune INFERX without editing the script:
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `INFERX_USER` | `$env:USERNAME` | Name shown in the REPL prompt |
 | `INFERX_CONFIG` | `%USERPROFILE%\.config\opencode\opencode.jsonc` | Path to your provider config |
 | `INFERX_DEFAULT_MODEL` | first model in your config | Pre-select a specific `provider/model` on launch |
+| `INFERX_SESSION_DIR` | `%USERPROFILE%\.config\opencode\sessions` | Where `/save` writes session JSON files |
 
 Example:
 
