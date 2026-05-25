@@ -83,13 +83,12 @@ function Show-Banner {
     Write-Host "  InferX" -ForegroundColor White
     Write-Host ""
 
-    $pad = [Math]::Max(0, ([Math]::Min($w, 120) - 62) / 2)
-    Write-Host (" " * $pad + "██╗███╗   ██╗███████╗███████╗██████╗ ██╗  ██╗") -ForegroundColor Cyan
-    Write-Host (" " * $pad + "██║████╗  ██║██╔════╝██╔════╝██╔══██╗╚██╗██╔╝") -ForegroundColor Cyan
-    Write-Host (" " * $pad + "██║██╔██╗ ██║█████╗  █████╗  ██████╔╝ ╚███╔╝") -ForegroundColor Cyan
-    Write-Host (" " * $pad + "██║██║╚██╗██║██╔══╝  ██╔══╝  ██╔══██╗ ██╔██╗") -ForegroundColor Cyan
-    Write-Host (" " * $pad + "██║██║ ╚████║██║     ███████╗██║  ██║██╔╝ ██╗") -ForegroundColor Cyan
-    Write-Host (" " * $pad + "╚═╝╚═╝  ╚═══╝╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝") -ForegroundColor Cyan
+    Write-Host "██╗███╗   ██╗███████╗███████╗██████╗ ██╗  ██╗" -ForegroundColor Cyan
+    Write-Host "██║████╗  ██║██╔════╝██╔════╝██╔══██╗╚██╗██╔╝" -ForegroundColor Cyan
+    Write-Host "██║██╔██╗ ██║█████╗  █████╗  ██████╔╝ ╚███╔╝" -ForegroundColor Cyan
+    Write-Host "██║██║╚██╗██║██╔══╝  ██╔══╝  ██╔══██╗ ██╔██╗" -ForegroundColor Cyan
+    Write-Host "██║██║ ╚████║██║     ███████╗██║  ██║██╔╝ ██╗" -ForegroundColor Cyan
+    Write-Host "╚═╝╚═╝  ╚═══╝╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝" -ForegroundColor Cyan
     Write-Host ""
 
     $ht = "=" * $w
