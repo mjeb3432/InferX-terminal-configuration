@@ -28,7 +28,15 @@ A custom Windows Terminal / PowerShell REPL with AI API integration. Single `con
 - PowerShell 5.1 or PowerShell 7+
 - An API key for any OpenAI-compatible inference provider
 
-## Installation
+## Setup with an AI agent (recommended)
+
+If you use Claude Code, OpenCode, Cursor, or any other agentic coding tool, you can have it do the install for you. Paste this into the agent:
+
+> Set up INFERX on my machine. Follow the runbook at https://github.com/mjeb3432/InferX-terminal-configuration/blob/main/AGENTS.md — ask me for my provider, API key, and any preferences before making changes.
+
+The agent will check prerequisites, gather your provider details, clone the repo, configure `opencode.jsonc`, wire the launcher into your PowerShell `$PROFILE`, and run a smoke test. Hard rules in the runbook prevent it from logging or committing your API key.
+
+## Installation (manual)
 
 ### 1. Get the script
 
