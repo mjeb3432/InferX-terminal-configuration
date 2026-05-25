@@ -105,6 +105,10 @@ $env:INFERX_DEFAULT_MODEL = "openai/gpt-4o-mini"
 
 Issues and PRs welcome — especially provider examples (Together, Groq, OpenRouter, vLLM, LM Studio configs are all useful additions to `opencode.jsonc.example`).
 
+## License
+
+[MIT](LICENSE) — do whatever you want, just keep the copyright notice.
+
 ## Acknowledgements
 
 Originally created for the InferX AI terminal experience by [@mjeb3432](https://github.com/mjeb3432).
