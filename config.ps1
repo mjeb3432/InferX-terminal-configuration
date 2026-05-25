@@ -1,4 +1,4 @@
-# INFERX Terminal — Custom CLI REPL
+﻿# INFERX Terminal — Custom CLI REPL
 # ==================================
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
