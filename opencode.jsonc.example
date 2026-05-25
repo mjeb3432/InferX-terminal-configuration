@@ -1,0 +1,34 @@
+// Example opencode.jsonc
+// ---------------------------------------------------------------------------
+// Copy this file to:  %USERPROFILE%\.config\opencode\opencode.jsonc
+// Then replace YOUR_API_KEY_HERE with your actual provider key(s).
+//
+// NEVER commit this file with real keys.
+// The INFERX repo's .gitignore already excludes opencode.jsonc — keep it that
+// way and keep the real file under %USERPROFILE%\.config\opencode\.
+// ---------------------------------------------------------------------------
+{
+  "provider": {
+    // Each top-level key is a provider you want to expose to INFERX.
+    // Add as many providers as you like.
+    "example-provider": {
+      "options": {
+        "baseURL": "https://api.example.com/v1",
+        "apiKey": "YOUR_API_KEY_HERE"
+      },
+      "models": {
+        // Each key under "models" is a model id the provider exposes.
+        // "limit.context" is shown in the /models list (K or M).
+        "example-model-small": {
+          "limit": { "context": 32768 }
+        },
+        "example-model-large": {
+          "limit": { "context": 131072 }
+        }
+      }
+    }
+
+    // Add another provider block here if you want to switch between vendors:
+    // ,"another-provider": { ... }
+  }
+}
